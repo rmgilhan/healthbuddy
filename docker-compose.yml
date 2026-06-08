@@ -1,0 +1,58 @@
+version: '3.9'
+
+services:
+  # ── MongoDB ──────────────────────────────────────────────────────────────────
+  mongo:
+    image: mongo:7.0
+    container_name: healthbuddy-mongo
+    restart: unless-stopped
+    ports:
+      - '27017:27017'
+    volumes:
+      - mongo_data:/data/db
+    networks:
+      - healthbuddy-net
+
+  # ── Backend (Express API) ─────────────────────────────────────────────────────
+  server:
+    build:
+      context: ./server
+      target: production
+    container_name: healthbuddy-server
+    restart: unless-stopped
+    ports:
+      - '5000:5000'
+    env_file:
+      - ./server/.env
+    environment:
+      # Override MONGODB_URI to point at the mongo service inside Docker
+      MONGODB_URI: mongodb://mongo:27017/healthbuddy
+      NODE_ENV: production
+    depends_on:
+      - mongo
+    networks:
+      - healthbuddy-net
+
+  # ── Frontend (Nginx + Vite build) ─────────────────────────────────────────────
+  client:
+    build:
+      context: ./client
+      target: production
+      args:
+        # API calls go to the server container via the host machine port
+        VITE_API_BASE_URL: http://localhost:5000/api
+    container_name: healthbuddy-client
+    restart: unless-stopped
+    ports:
+      - '3000:80'
+    depends_on:
+      - server
+    networks:
+      - healthbuddy-net
+
+volumes:
+  mongo_data:
+
+networks:
+  healthbuddy-net:
+    driver: bridge

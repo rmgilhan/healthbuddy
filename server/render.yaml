@@ -1,0 +1,31 @@
+services:
+  - type: web
+    name: healthbuddy-api
+    env: node
+    region: oregon
+    plan: free
+    rootDir: server
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 5000
+      - key: MONGODB_URI
+        sync: false   # paste your Atlas URI in the Render dashboard
+      - key: JWT_SECRET
+        sync: false   # paste a strong random secret in the Render dashboard
+      - key: CLIENT_ORIGIN
+        sync: false   # paste your Vercel frontend URL, e.g. https://healthbuddy.vercel.app
+      - key: SMTP_HOST
+        sync: false   # e.g. smtp.gmail.com or smtp.sendgrid.net
+      - key: SMTP_PORT
+        value: 587
+      - key: SMTP_USER
+        sync: false   # your SMTP username / Gmail address
+      - key: SMTP_PASS
+        sync: false   # your App Password or SendGrid API key
+      - key: SMTP_FROM
+        sync: false   # e.g. HealthBuddy <no-reply@yourdomain.com>

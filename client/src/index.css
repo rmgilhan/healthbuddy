@@ -1,0 +1,119 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Base ─────────────────────────────────────────────────────────────────── */
+@layer base {
+  html {
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    /*
+     * Surface: Ice Blue #F0F9FF
+     * Background texture: heartbeat / ECG wave SVG at 2% opacity
+     * The SVG is a repeating sine-wave path that mimics an ECG trace.
+     */
+    background-color: #f0f9ff;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='40'%3E%3Cpath d='M0 20 L30 20 L38 4 L44 36 L50 20 L60 20 L68 4 L74 36 L80 20 L200 20' fill='none' stroke='%230d9488' stroke-width='1.5' stroke-opacity='0.02'/%3E%3C/svg%3E");
+    background-size: 200px 40px;
+    color: #1e293b;
+    min-height: 100vh;
+  }
+}
+
+/* ─── Components ────────────────────────────────────────────────────────────── */
+@layer components {
+
+  /* Glassmorphism card — ice-white tint */
+  .card {
+    @apply relative rounded-2xl p-6;
+    background: rgba(255, 255, 255, 0.78);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    box-shadow:
+      0 1px 2px 0 rgba(15, 23, 42, 0.04),
+      0 4px 20px 0 rgba(15, 23, 42, 0.07);
+  }
+
+  /* Solid card — for dense/table content */
+  .card-solid {
+    @apply relative rounded-2xl bg-white p-6;
+    border: 1px solid rgba(224, 242, 254, 0.9);
+    box-shadow:
+      0 1px 3px 0 rgba(15, 23, 42, 0.04),
+      0 2px 8px 0 rgba(15, 23, 42, 0.05);
+  }
+
+  /* Primary button — brand teal #0D9488 */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl
+           px-5 py-2.5 text-sm font-semibold text-white
+           shadow-sm transition-all duration-150
+           focus:outline-none focus:ring-2 focus:ring-offset-2
+           disabled:opacity-50 disabled:cursor-not-allowed;
+    background-color: #0d9488;
+    focus-ring-color: #0d9488;
+  }
+  .btn-primary:hover:not(:disabled) {
+    background-color: #0f766e;
+    box-shadow: 0 4px 12px 0 rgba(13, 148, 136, 0.35);
+  }
+  .btn-primary:focus {
+    --tw-ring-color: #0d9488;
+  }
+
+  /* Secondary button */
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl
+           border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold
+           shadow-sm transition-all duration-150
+           hover:bg-ice-50 hover:border-slate-300
+           focus:outline-none focus:ring-2 focus:ring-offset-2
+           disabled:opacity-50 disabled:cursor-not-allowed;
+    color: #1e293b;
+    --tw-ring-color: #0d9488;
+  }
+
+  /* Danger button */
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl
+           bg-red-600 px-5 py-2.5 text-sm font-semibold text-white
+           shadow-sm transition-all duration-150
+           hover:bg-red-700 hover:shadow-md
+           focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  /* Input field */
+  .input-field {
+    @apply block w-full rounded-xl border border-slate-200 bg-white
+           px-4 py-2.5 text-sm placeholder-slate-400
+           shadow-sm transition-all duration-150
+           focus:outline-none focus:ring-2;
+    color: #1e293b;
+    --tw-ring-color: rgba(13, 148, 136, 0.20);
+  }
+  .input-field:focus {
+    border-color: #0d9488;
+  }
+
+  /* Form label */
+  .label {
+    @apply block text-sm font-semibold mb-1.5;
+    color: #1e293b;
+  }
+
+  /* Section heading */
+  .section-title {
+    @apply text-xs font-bold uppercase tracking-widest text-slate-400;
+  }
+
+  /* Status badges */
+  .badge-upcoming  { @apply rounded-full bg-teal-50  text-teal-700  px-2.5 py-0.5 text-xs font-semibold; }
+  .badge-completed { @apply rounded-full bg-ice-100  text-ice-500   px-2.5 py-0.5 text-xs font-semibold; }
+  .badge-cancelled { @apply rounded-full bg-red-50   text-red-700   px-2.5 py-0.5 text-xs font-semibold; }
+}
